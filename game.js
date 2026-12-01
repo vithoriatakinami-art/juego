@@ -1,4 +1,343 @@
-dificil: [
+/*
+ * CONEXÕES DE MUNDO
+ * Jogo educacional de Inglês e Espanhol com cenários culturais, eventos e viagem.
+ */
+(function () {
+  "use strict";
+
+  var CONFIG = {
+    totalRodadas: 10,
+    vidasIniciais: 3,
+    nomeJogo: "conexoes-de-mundo",
+  };
+
+  // Cenários culturais, eventos típicos e monumentos de cada país
+  var CENARIOS = {
+    "México": {
+      classe: "scenery-mexico",
+      icone: "💀🌼",
+      evento: "Día de los Muertos & Mariachi",
+      desc: "Altares de flores cempasúchil, mariachis e pirâmides maias",
+    },
+    "Inglaterra": {
+      classe: "scenery-inglaterra",
+      icone: "👑🎡",
+      evento: "Trooping the Colour & Chá das 5",
+      desc: "Guarda Real, Big Ben, London Eye e ônibus de dois andares",
+    },
+    "Espanha": {
+      classe: "scenery-espanha",
+      icone: "💃🍅",
+      evento: "La Tomatina & Noite de Flamenco",
+      desc: "Sagrada Família, violão flamenco, tapas e praças históricas",
+    },
+    "Estados Unidos": {
+      classe: "scenery-eua",
+      icone: "🗽🎆",
+      evento: "4th of July & Broadway",
+      desc: "Estátua da Liberdade, teatros iluminados e fogos de artifício",
+    },
+    "Argentina": {
+      classe: "scenery-argentina",
+      icone: "🧉🎶",
+      evento: "Festival de Tango & Feria de Mataderos",
+      desc: "Caminito colorido, roda de mate, empanadas e tango nas ruas",
+    },
+    "Canadá": {
+      classe: "scenery-canada",
+      icone: "🍁⛸️",
+      evento: "Festival Winterlude & Hóquei no Gelo",
+      desc: "Esculturas de gelo, xarope de bordo e montanhas nevadas",
+    },
+    "Chile": {
+      classe: "scenery-argentina",
+      icone: "🏔️🪁",
+      evento: "Fiestas Patrias & Cueca Chilena",
+      desc: "Cordilheira dos Andes, Deserto do Atacama e dança folclórica",
+    },
+    "Austrália": {
+      classe: "scenery-eua",
+      icone: "🐨🎆",
+      evento: "Vivid Sydney & Surfe em Bondi",
+      desc: "Ópera de Sydney iluminada, cangurus e recifes de corais",
+    },
+    "Peru": {
+      classe: "scenery-mexico",
+      icone: "🦙☀️",
+      evento: "Festa do Sol (Inti Raymi) em Cusco",
+      desc: "Cidadela de Machu Picchu, tecidos andinos e flautas de pã",
+    },
+    "Irlanda": {
+      classe: "scenery-inglaterra",
+      icone: "☘️🎻",
+      evento: "St. Patrick's Day & Música Celta",
+      desc: "Desfiles verdes, violinos folclóricos e falésias de Moher",
+    },
+    "Colômbia": {
+      classe: "scenery-espanha",
+      icone: "🌺☕",
+      evento: "Feria de las Flores & Cumbia",
+      desc: "Desfile de silleteros em Medellín, café e muralhas de Cartagena",
+    },
+  };
+
+  // Mensagens temporárias quando perde uma borboleta
+  var MENSAGENS_BORBOLETA = [
+    "Uma borboleta foi-se a voar... menos uma vida!",
+    "Ops! Uma borboleta bateu asas e partiu... menos uma vida!",
+    "Cuidado! Uma borboleta voou para longe... menos uma vida!",
+    "Ah não! Uma borboleta escapou do passaporte... menos uma vida!",
+  ];
+
+  // Banco de perguntas (10 fáceis, 10 médias e 10 difíceis avançadas)
+  var PERGUNTAS = {
+    facil: [
+      {
+        pais: "México",
+        bandeira: "🇲🇽",
+        idioma: "espanhol",
+        antes: "En el Día de los Muertos, la familia",
+        depois: "flores amarillas en el altar.",
+        dica: 'Tradução: "No Dia dos Mortos, a família coloca flores amarelas no altar."',
+        correta: "pone",
+        opcoesSolo: ["pone", "quita", "corta", "ponen", "pongo"],
+        opcoesMisto: ["pone", "quita", "corta", "puts", "takes", "cuts"],
+        explicacao: 'Em espanhol, "pone" (do verbo poner) significa coloca/põe.',
+      },
+      {
+        pais: "Inglaterra",
+        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+        idioma: "ingles",
+        antes: "People",
+        depois: "hot tea with scones in London.",
+        dica: 'Tradução: "As pessoas bebem chá quente com bolinhos em Londres."',
+        correta: "drink",
+        opcoesSolo: ["drink", "eat", "cook", "drinks", "drank"],
+        opcoesMisto: ["drink", "eat", "cook", "beben", "comen", "cocinan"],
+        explicacao: 'Em inglês, "drink" significa beber (tradição do chá das cinco na Inglaterra).',
+      },
+      {
+        pais: "Espanha",
+        bandeira: "🇪🇸",
+        idioma: "espanhol",
+        antes: "Los bailarines",
+        depois: "flamenco en la fiesta de Sevilla.",
+        dica: 'Tradução: "Os dançarinos dançam flamenco na festa de Sevilha."',
+        correta: "bailan",
+        opcoesSolo: ["bailan", "cantan", "tocan", "baila", "bailamos"],
+        opcoesMisto: ["bailan", "cantan", "tocan", "dance", "sing", "play"],
+        explicacao: 'Em espanhol, "bailan" vem do verbo "bailar" (dançar).',
+      },
+      {
+        pais: "Estados Unidos",
+        bandeira: "🇺🇸",
+        idioma: "ingles",
+        antes: "Families watch colorful",
+        depois: "on the 4th of July.",
+        dica: 'Tradução: "As famílias assistem a fogos de artifício coloridos no 4 de Julho."',
+        correta: "fireworks",
+        opcoesSolo: ["fireworks", "parades", "lanterns", "clouds", "balloons"],
+        opcoesMisto: ["fireworks", "parades", "lanterns", "fuegos", "desfiles", "linternas"],
+        explicacao: 'Em inglês, "fireworks" significa fogos de artifício.',
+      },
+      {
+        pais: "Argentina",
+        bandeira: "🇦🇷",
+        idioma: "espanhol",
+        antes: "En Buenos Aires, los amigos",
+        depois: "mate en el parque.",
+        dica: 'Tradução: "Em Buenos Aires, os amigos compartilham chimarrão no parque."',
+        correta: "comparten",
+        opcoesSolo: ["comparten", "compran", "guardan", "comparte", "compartimos"],
+        opcoesMisto: ["comparten", "compran", "guardan", "share", "buy", "keep"],
+        explicacao: 'Em espanhol, "comparten" significa compartilham (costume típico da roda de mate).',
+      },
+      {
+        pais: "Canadá",
+        bandeira: "🇨🇦",
+        idioma: "ingles",
+        antes: "Children",
+        depois: "on the frozen canal in Ottawa.",
+        dica: 'Tradução: "As crianças patinam no canal congelado em Ottawa."',
+        correta: "skate",
+        opcoesSolo: ["skate", "swim", "ski", "skated", "skates"],
+        opcoesMisto: ["skate", "ski", "swim", "patinan", "esquían", "nadan"],
+        explicacao: 'Em inglês, "skate" significa patinar no gelo (muito comum no festival Winterlude).',
+      },
+      {
+        pais: "Peru",
+        bandeira: "🇵🇪",
+        idioma: "espanhol",
+        antes: "Los músicos",
+        depois: "la flauta andina en Cusco.",
+        dica: 'Tradução: "Os músicos tocam a flauta andina em Cusco."',
+        correta: "tocan",
+        opcoesSolo: ["tocan", "escuchan", "cantan", "toca", "tocamos"],
+        opcoesMisto: ["tocan", "escuchan", "cantan", "play", "listen", "sing"],
+        explicacao: 'Para instrumentos musicais em espanhol, usamos o verbo "tocar" ("tocan").',
+      },
+      {
+        pais: "Irlanda",
+        bandeira: "🇮🇪",
+        idioma: "ingles",
+        antes: "Everyone wears",
+        depois: "clothes on St. Patrick's Day.",
+        dica: 'Tradução: "Todo mundo veste roupas verdes no Dia de São Patrício."',
+        correta: "green",
+        opcoesSolo: ["green", "gold", "white", "blue", "dark"],
+        opcoesMisto: ["green", "gold", "white", "verdes", "doradas", "blancas"],
+        explicacao: 'Em inglês, "green" significa verde, a cor símbolo da Irlanda.',
+      },
+      {
+        pais: "Colômbia",
+        bandeira: "🇨🇴",
+        idioma: "espanhol",
+        antes: "En Medellín, la gente",
+        depois: "la Feria de las Flores.",
+        dica: 'Tradução: "Em Medellín, as pessoas celebram a Feira das Flores."',
+        correta: "celebra",
+        opcoesSolo: ["celebra", "visita", "prepara", "celebran", "celebramos"],
+        opcoesMisto: ["celebra", "visita", "prepara", "celebrates", "visits", "prepares"],
+        explicacao: 'Em espanhol, "la gente" está no singular, por isso usamos "celebra".',
+      },
+      {
+        pais: "Austrália",
+        bandeira: "🇦🇺",
+        idioma: "ingles",
+        antes: "Bright lights",
+        depois: "the Sydney Opera House at night.",
+        dica: 'Tradução: "Luzes brilhantes iluminam a Ópera de Sydney à noite."',
+        correta: "illuminate",
+        opcoesSolo: ["illuminate", "paint", "cover", "illuminated", "illuminates"],
+        opcoesMisto: ["illuminate", "paint", "cover", "iluminan", "pintan", "cubren"],
+        explicacao: 'Em inglês, "illuminate" significa iluminam (como no festival Vivid Sydney).',
+      },
+    ],
+
+    medio: [
+      {
+        pais: "Espanha",
+        bandeira: "🇪🇸",
+        idioma: "espanhol",
+        antes: "En agosto, miles de personas",
+        depois: "tomates en La Tomatina.",
+        dica: 'Tradução: "Em agosto, milhares de pessoas lançam tomates em La Tomatina."',
+        correta: "lanzan",
+        opcoesSolo: ["lanzan", "recogen", "comen", "lanza", "lanzamos"],
+        opcoesMisto: ["lanzan", "recogen", "comen", "throw", "gather", "eat"],
+        explicacao: 'Em espanhol, "lanzan" significa atiram/lançam (festa tradicional de Buñol).',
+      },
+      {
+        pais: "Inglaterra",
+        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+        idioma: "ingles",
+        antes: "Tourists",
+        depois: "the Changing of the Guard at the palace.",
+        dica: 'Tradução: "Turistas assistem à Troca da Guarda no palácio."',
+        correta: "watch",
+        opcoesSolo: ["watch", "look", "see", "watched", "watches"],
+        opcoesMisto: ["watch", "look", "see", "miran", "ven", "observan"],
+        explicacao: 'Em inglês, "watch" é usado para assistir a uma cerimônia ou espetáculo.',
+      },
+      {
+        pais: "México",
+        bandeira: "🇲🇽",
+        idioma: "espanhol",
+        antes: "Los mariachis",
+        depois: "canciones tradicionales en la plaza.",
+        dica: 'Tradução: "Os mariachis cantam canções tradicionais na praça."',
+        correta: "cantan",
+        opcoesSolo: ["cantan", "gritan", "escriben", "canta", "cantamos"],
+        opcoesMisto: ["cantan", "escriben", "escuchan", "sing", "write", "listen"],
+        explicacao: 'Em espanhol, "cantan" vem do verbo "cantar" para eles (los mariachis).',
+      },
+      {
+        pais: "Canadá",
+        bandeira: "🇨🇦",
+        idioma: "ingles",
+        antes: "Visitors",
+        depois: "sweet maple syrup on fresh snow.",
+        dica: 'Tradução: "Visitantes provam xarope de bordo doce na neve fresca."',
+        correta: "taste",
+        opcoesSolo: ["taste", "pour", "cook", "tasted", "tastes"],
+        opcoesMisto: ["taste", "pour", "cook", "prueban", "sirven", "cocinan"],
+        explicacao: 'Em inglês, "taste" significa provar/degustar (doce típico canadense).',
+      },
+      {
+        pais: "Argentina",
+        bandeira: "🇦🇷",
+        idioma: "espanhol",
+        antes: "Una pareja",
+        depois: "tango con mucha pasión en Caminito.",
+        dica: 'Tradução: "Um casal dança tango com muita paixão no Caminito."',
+        correta: "baila",
+        opcoesSolo: ["baila", "camina", "salta", "bailan", "bailamos"],
+        opcoesMisto: ["baila", "camina", "salta", "dances", "walks", "jumps"],
+        explicacao: 'Em espanhol, "una pareja" (um casal) pede o verbo no singular: "baila".',
+      },
+      {
+        pais: "Estados Unidos",
+        bandeira: "🇺🇸",
+        idioma: "ingles",
+        antes: "People",
+        depois: "with family during Thanksgiving dinner.",
+        dica: 'Tradução: "As pessoas se reúnem com a família durante o jantar de Ação de Graças."',
+        correta: "gather",
+        opcoesSolo: ["gather", "travel", "leave", "gathered", "gathers"],
+        opcoesMisto: ["gather", "travel", "leave", "se reúnen", "viajan", "salen"],
+        explicacao: 'Em inglês, "gather" significa reunir-se ou juntar-se.',
+      },
+      {
+        pais: "Chile",
+        bandeira: "🇨🇱",
+        idioma: "espanhol",
+        antes: "En septiembre, los chilenos",
+        depois: "volantines en las Fiestas Patrias.",
+        dica: 'Tradução: "Em setembro, os chilenos empinam pipas nas Festas Pátrias."',
+        correta: "elevan",
+        opcoesSolo: ["elevan", "bajan", "guardan", "eleva", "elevamos"],
+        opcoesMisto: ["elevan", "bajan", "guardan", "fly", "lower", "keep"],
+        explicacao: 'No Chile, "elevar volantines" significa empinar pipas no mês da independência.',
+      },
+      {
+        pais: "Irlanda",
+        bandeira: "🇮🇪",
+        idioma: "ingles",
+        antes: "Local bands",
+        depois: "traditional Celtic music in Dublin.",
+        dica: 'Tradução: "Bandas locais tocam música celta tradicional em Dublin."',
+        correta: "perform",
+        opcoesSolo: ["perform", "listen", "record", "performed", "performs"],
+        opcoesMisto: ["perform", "listen", "record", "interpretan", "escuchan", "graban"],
+        explicacao: 'Em inglês, "perform" significa apresentar/tocar música ao vivo.',
+      },
+      {
+        pais: "Peru",
+        bandeira: "🇵🇪",
+        idioma: "espanhol",
+        antes: "Los artesanos",
+        depois: "ponchos de lana de alpaca.",
+        dica: 'Tradução: "Os artesãos tecem ponchos de lã de alpaca."',
+        correta: "tejen",
+        opcoesSolo: ["tejen", "cosen", "lavan", "teje", "tejemos"],
+        opcoesMisto: ["tejen", "cosen", "lavan", "weave", "sew", "wash"],
+        explicacao: 'Em espanhol, "tejen" vem do verbo "tejer" (tecer).',
+      },
+      {
+        pais: "Austrália",
+        bandeira: "🇦🇺",
+        idioma: "ingles",
+        antes: "Surfers",
+        depois: "big ocean waves at Bondi Beach.",
+        dica: 'Tradução: "Surfistas pegam/surfam grandes ondas do oceano na praia de Bondi."',
+        correta: "ride",
+        opcoesSolo: ["ride", "swim", "dive", "rode", "rides"],
+        opcoesMisto: ["ride", "swim", "dive", "surfean", "nadan", "bucean"],
+        explicacao: 'Em inglês, usamos "ride waves" para dizer surfar ou pegar ondas.',
+      },
+    ],
+
+    dificil: [
       {
         pais: "México",
         bandeira: "🇲🇽",
@@ -172,7 +511,6 @@ dificil: [
 
   window.parent.postMessage({ type: "vrgame:ready" }, "*");
 
-  // Embaralha qualquer lista (perguntas ou alternativas) para nunca repetir a mesma ordem
   function embaralhar(lista) {
     var copia = lista.slice();
     for (var i = copia.length - 1; i > 0; i--) {
@@ -196,7 +534,6 @@ dificil: [
     els.butterflies.textContent = texto;
   }
 
-  // Mostra o aviso temporário flutuante quando uma borboleta vai embora
   function mostrarAvisoBorboleta() {
     if (!els.lifeToast || !els.lifeToastText) return;
     if (estado.toastTimer) {
@@ -253,7 +590,6 @@ dificil: [
       filtradas = bancoNivel.slice();
     }
 
-    // Embaralha as perguntas a cada partida
     estado.perguntasDaPartida = embaralhar(filtradas).slice(0, CONFIG.totalRodadas);
 
     els.totalRounds.textContent = String(estado.perguntasDaPartida.length);
@@ -308,7 +644,6 @@ dificil: [
       btn.disabled = false;
     });
 
-    // Escolhe 5 opções no modo solo ou 6 opções (3 inglês + 3 espanhol) no modo misto, sempre embaralhadas
     var listaOpcoes =
       estado.modoIdioma === "misto" ? questao.opcoesMisto : questao.opcoesSolo;
     var opcoesEmbaralhadas = embaralhar(listaOpcoes);
