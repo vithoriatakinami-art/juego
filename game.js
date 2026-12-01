@@ -1,692 +1,130 @@
-/*
- * CONEXÕES DE MUNDO
- * Jogo educacional de Inglês e Espanhol com tema de viagem.
- */
-(function () {
-  "use strict";
-
-  // Configurações gerais do jogo
-  var CONFIG = {
-    totalRodadas: 10,
-    vidasIniciais: 3,
-    nomeJogo: "conexoes-de-mundo",
-  };
-
-  // Banco de perguntas dividido por nível de dificuldade (10 de inglês e 10 de espanhol por nível)
-  var PERGUNTAS = {
-    facil: [
+dificil: [
       {
         pais: "México",
         bandeira: "🇲🇽",
         idioma: "espanhol",
-        antes: "Yo",
-        depois: "agua fría.",
-        dica: 'Tradução: "Eu bebo água gelada."',
-        opcoes: ["bebo", "drink", "como"],
-        correta: "bebo",
-        explicacao: 'Em espanhol, "bebo" significa "eu bebo" (do verbo beber). México fala espanhol.',
+        antes: "Si hubiéramos llegado antes, nosotros",
+        depois: "el desfile completo de catrinas.",
+        dica: 'Tradução: "Se tivéssemos chegado antes, nós teríamos visto o desfile completo de catrinas."',
+        correta: "habríamos visto",
+        opcoesSolo: ["habríamos visto", "hubiéramos visto", "hemos visto", "veríamos", "habíamos visto"],
+        opcoesMisto: ["habríamos visto", "hubiéramos visto", "veríamos", "would have seen", "had seen", "would see"],
+        explicacao: 'No condicional composto em espanhol (consequência de "si hubiéramos"), usamos "habríamos visto".',
       },
       {
         pais: "Inglaterra",
         bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
         idioma: "ingles",
-        antes: "I",
-        depois: "a red bus in London.",
-        dica: 'Tradução: "Eu vejo um ônibus vermelho em Londres."',
-        opcoes: ["see", "veo", "eat"],
-        correta: "see",
-        explicacao: 'Em inglês, "see" é o verbo "ver". Na Inglaterra se fala inglês.',
+        antes: "Had we known about the royal parade, we",
+        depois: "our tickets months ago.",
+        dica: 'Tradução: "Se soubéssemos do desfile real, teríamos reservado nossos ingressos meses atrás."',
+        correta: "would have booked",
+        opcoesSolo: ["would have booked", "had booked", "would book", "have booked", "will have booked"],
+        opcoesMisto: ["would have booked", "had booked", "would book", "habríamos reservado", "hubiéramos reservado", "reservaríamos"],
+        explicacao: 'A inversão "Had we known..." equivale a "If we had known", exigindo "would have booked" na segunda parte.',
       },
       {
         pais: "Espanha",
         bandeira: "🇪🇸",
         idioma: "espanhol",
-        antes: "Nosotros",
-        depois: "pan en el desayuno.",
-        dica: 'Tradução: "Nós comemos pão no café da manhã."',
-        opcoes: ["comemos", "eat", "bebemos"],
-        correta: "comemos",
-        explicacao: 'Em espanhol, "comemos" é o verbo "comer" para nós (nosotros).',
+        antes: "El guía nos pidió que no",
+        depois: "fotos con flash dentro de la catedral.",
+        dica: 'Tradução: "O guia nos pediu que não tirássemos fotos com flash dentro da catedral."',
+        correta: "sacáramos",
+        opcoesSolo: ["sacáramos", "saquemos", "sacábamos", "sacaremos", "sacaríamos"],
+        opcoesMisto: ["sacáramos", "saquemos", "sacábamos", "took", "take", "had taken"],
+        explicacao: 'Após verbo de pedido no passado ("pidió que"), usamos o pretérito imperfeito do subjuntivo: "sacáramos".',
       },
       {
         pais: "Estados Unidos",
         bandeira: "🇺🇸",
         idioma: "ingles",
-        antes: "She has a big",
-        depois: "for the trip.",
-        dica: 'Tradução: "Ela tem uma mala grande para a viagem."',
-        opcoes: ["bag", "maleta", "book"],
-        correta: "bag",
-        explicacao: 'Em inglês, "bag" significa bolsa ou mala de viagem.',
+        antes: "I felt so",
+        depois: "when I mispronounced the Broadway actor's name.",
+        dica: 'Tradução: "Eu me senti tão envergonhado quando pronunciei errado o nome do ator da Broadway."',
+        correta: "embarrassed",
+        opcoesSolo: ["embarrassed", "ashamed", "awkward", "embarrassing", "pregnant"],
+        opcoesMisto: ["embarrassed", "ashamed", "embarrassing", "avergonzado", "embarazada", "incómodo"],
+        explicacao: 'Cuidado com o falso cognato! "Embarrassed" significa envergonhado (já "embarazada" em espanhol significa grávida).',
       },
       {
         pais: "Argentina",
         bandeira: "🇦🇷",
         idioma: "espanhol",
-        antes: "El",
-        depois: "sale a las ocho.",
-        dica: 'Tradução: "O trem sai às oito horas."',
-        opcoes: ["tren", "train", "coche"],
-        correta: "tren",
-        explicacao: 'Em espanhol, "tren" significa trem (meio de transporte).',
+        antes: "Aunque el bandoneón",
+        depois: "difícil de tocar, el músico lo dominaba.",
+        dica: 'Tradução: "Embora o bandoneón parecesse difícil de tocar, o músico o dominava."',
+        correta: "pareciera",
+        opcoesSolo: ["pareciera", "parece", "parecerá", "pareció", "pareciendo"],
+        opcoesMisto: ["pareciera", "parece", "pareció", "seemed", "seems", "would seem"],
+        explicacao: 'Com "Aunque" indicando hipótese ou concessão no passado, usa-se o subjuntivo "pareciera".',
       },
       {
         pais: "Canadá",
         bandeira: "🇨🇦",
         idioma: "ingles",
-        antes: "They",
-        depois: "happy in Toronto.",
-        dica: 'Tradução: "Eles estão felizes em Toronto."',
-        opcoes: ["are", "is", "están"],
-        correta: "are",
-        explicacao: 'Com "They" (eles), usamos o verbo to be "are" em inglês.',
-      },
-      {
-        pais: "México",
-        bandeira: "🇲🇽",
-        idioma: "espanhol",
-        antes: "Tú",
-        depois: "español muy bien.",
-        dica: 'Tradução: "Você fala espanhol muito bem."',
-        opcoes: ["hablas", "speak", "lees"],
-        correta: "hablas",
-        explicacao: 'Em espanhol, "hablas" vem do verbo "hablar" (falar) para "tú".',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "We",
-        depois: "to the museum today.",
-        dica: 'Tradução: "Nós vamos ao museu hoje."',
-        opcoes: ["go", "vamos", "sleep"],
-        correta: "go",
-        explicacao: 'Em inglês, "go" significa "ir".',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "La",
-        depois: "de Madrid es bonita.",
-        dica: 'Tradução: "A cidade de Madri é bonita."',
-        opcoes: ["ciudad", "city", "playa"],
-        correta: "ciudad",
-        explicacao: 'Em espanhol, "ciudad" significa cidade.',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "He",
-        depois: "orange juice every morning.",
-        dica: 'Tradução: "Ele bebe suco de laranja toda manhã."',
-        opcoes: ["drinks", "bebe", "writes"],
-        correta: "drinks",
-        explicacao: 'Em inglês, com "He" (ele), o verbo "drink" ganha um "s": "drinks".',
-      },
-      {
-        pais: "Chile",
-        bandeira: "🇨🇱",
-        idioma: "espanhol",
-        antes: "Me gusta",
-        depois: "en el parque.",
-        dica: 'Tradução: "Eu gosto de caminhar no parque."',
-        opcoes: ["caminar", "walk", "dormir"],
-        correta: "caminar",
-        explicacao: 'Em espanhol, "caminar" significa caminhar ou andar a pé.',
-      },
-      {
-        pais: "Austrália",
-        bandeira: "🇦🇺",
-        idioma: "ingles",
-        antes: "The",
-        depois: "is blue and warm.",
-        dica: 'Tradução: "O mar é azul e quentinho."',
-        opcoes: ["sea", "mar", "sun"],
-        correta: "sea",
-        explicacao: 'Em inglês, "sea" significa mar.',
+        antes: "The winter festival was",
+        depois: "due to an unexpected snowstorm.",
+        dica: 'Tradução: "O festival de inverno foi adiado devido a uma tempestade de neve inesperada."',
+        correta: "put off",
+        opcoesSolo: ["put off", "put out", "set off", "called off", "held on"],
+        opcoesMisto: ["put off", "called off", "set off", "pospuesto", "cancelado", "iniciado"],
+        explicacao: 'O phrasal verb "put off" significa adiar (enquanto "call off" é cancelar e "set off" é partir).',
       },
       {
         pais: "Peru",
         bandeira: "🇵🇪",
         idioma: "espanhol",
-        antes: "Ellos",
-        depois: "un libro de historia.",
-        dica: 'Tradução: "Eles leem um livro de história."',
-        opcoes: ["leen", "read", "escriben"],
-        correta: "leen",
-        explicacao: 'Em espanhol, "leen" vem do verbo "leer" (ler).',
+        antes: "Los incas construyeron Machu Picchu sin que nadie",
+        depois: "cómo movieron las piedras.",
+        dica: 'Tradução: "Os incas construíram Machu Picchu sem que ninguém soubesse como moveram as pedras."',
+        correta: "supiera",
+        opcoesSolo: ["supiera", "sabía", "sepa", "supo", "sabría"],
+        opcoesMisto: ["supiera", "sabía", "sepa", "knew", "knows", "had known"],
+        explicacao: 'A locução "sin que" no passado exige o imperfeito do subjuntivo irregular do verbo saber: "supiera".',
       },
       {
         pais: "Irlanda",
         bandeira: "🇮🇪",
         idioma: "ingles",
-        antes: "I",
-        depois: "my new green jacket.",
-        dica: 'Tradução: "Eu visto minha jaqueta verde nova."',
-        opcoes: ["wear", "visto", "eat"],
-        correta: "wear",
-        explicacao: 'Em inglês, "wear" é o verbo usar/vestir roupas.',
+        antes: "By the time we reached Dublin, the parade",
+        depois: "already.",
+        dica: 'Tradução: "Quando chegamos a Dublin, o desfile já tinha começado."',
+        correta: "had started",
+        opcoesSolo: ["had started", "has started", "started", "was starting", "would start"],
+        opcoesMisto: ["had started", "has started", "started", "había empezado", "ha empezado", "empezó"],
+        explicacao: 'Uma ação que aconteceu antes de outra no passado ("reached") pede o Past Perfect: "had started".',
       },
       {
         pais: "Colômbia",
         bandeira: "🇨🇴",
         idioma: "espanhol",
-        antes: "Mi",
-        depois: "viaja conmigo.",
-        dica: 'Tradução: "Minha amiga viaja comigo."',
-        opcoes: ["amiga", "friend", "perro"],
-        correta: "amiga",
-        explicacao: 'Em espanhol, "amiga" se escreve igual ao português.',
-      },
-      {
-        pais: "Canadá",
-        bandeira: "🇨🇦",
-        idioma: "ingles",
-        antes: "Look at the",
-        depois: "in the sky!",
-        dica: 'Tradução: "Olhe para as estrelas no céu!"',
-        opcoes: ["stars", "estrellas", "trees"],
-        correta: "stars",
-        explicacao: 'Em inglês, "stars" significa estrelas.',
-      },
-      {
-        pais: "México",
-        bandeira: "🇲🇽",
-        idioma: "espanhol",
-        antes: "Hoy hace mucho",
-        depois: "en la playa.",
-        dica: 'Tradução: "Hoje faz muito sol na praia."',
-        opcoes: ["sol", "sun", "frío"],
-        correta: "sol",
-        explicacao: 'Em espanhol, "sol" significa sol.',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "You",
-        depois: "very fast!",
-        dica: 'Tradução: "Você corre muito rápido!"',
-        opcoes: ["run", "corres", "sit"],
-        correta: "run",
-        explicacao: 'Em inglês, "run" é o verbo correr.',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "Abro la",
-        depois: "del hotel.",
-        dica: 'Tradução: "Eu abro a porta do hotel."',
-        opcoes: ["puerta", "door", "ventana"],
-        correta: "puerta",
-        explicacao: 'Em espanhol, "puerta" significa porta.',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "We",
-        depois: "music on the plane.",
-        dica: 'Tradução: "Nós ouvimos música no avião."',
-        opcoes: ["listen to", "escuchamos", "look"],
-        correta: "listen to",
-        explicacao: 'Em inglês, "listen to" significa ouvir/escutar.',
-      },
-    ],
-
-    medio: [
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "Yo",
-        depois: "un boleto de avión.",
-        dica: 'Tradução: "Eu compro uma passagem de avião."',
-        opcoes: ["compro", "buy", "vendo"],
-        correta: "compro",
-        explicacao: 'Em espanhol, "compro" (verbo comprar) e "boleto" (passagem) são muito usados em viagens.',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "She",
-        depois: "her passport at the hotel.",
-        dica: 'Tradução: "Ela mostra o passaporte dela no hotel."',
-        opcoes: ["shows", "muestra", "eats"],
-        correta: "shows",
-        explicacao: 'Em inglês, "shows" significa "mostra" (verbo to show na 3ª pessoa).',
-      },
-      {
-        pais: "México",
-        bandeira: "🇲🇽",
-        idioma: "espanhol",
-        antes: "Nosotros",
-        depois: "en un hotel cerca de la playa.",
-        dica: 'Tradução: "Nós dormimos em um hotel perto da praia."',
-        opcoes: ["dormimos", "sleep", "corremos"],
-        correta: "dormimos",
-        explicacao: 'Em espanhol, "dormimos" significa "dormimos" (verbo dormir).',
-      },
-      {
-        pais: "Canadá",
-        bandeira: "🇨🇦",
-        idioma: "ingles",
-        antes: "We need a",
-        depois: "to find the station.",
-        dica: 'Tradução: "Nós precisamos de um mapa para achar a estação."',
-        opcoes: ["map", "mapa", "ticket"],
-        correta: "map",
-        explicacao: 'Em inglês, mapa se escreve "map" (sem a letra "a" no final).',
-      },
-      {
-        pais: "Argentina",
-        bandeira: "🇦🇷",
-        idioma: "espanhol",
-        antes: "¿Dónde",
-        depois: "la estación de autobús?",
-        dica: 'Tradução: "Onde fica a estação de ônibus?"',
-        opcoes: ["está", "is", "son"],
-        correta: "está",
-        explicacao: 'Para localização em espanhol, usamos sempre o verbo "estar" ("está").',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "They",
-        depois: "many photos during the tour.",
-        dica: 'Tradução: "Eles tiram muitas fotos durante o passeio."',
-        opcoes: ["take", "toman", "read"],
-        correta: "take",
-        explicacao: 'Em inglês, a expressão para tirar fotos é "take photos".',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "Los turistas",
-        depois: "la comida típica.",
-        dica: 'Tradução: "Os turistas provam a comida típica."',
-        opcoes: ["prueban", "taste", "beben"],
-        correta: "prueban",
-        explicacao: 'Em espanhol, "prueban" vem do verbo "probar" (provar/experimentar).',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "The",
-        depois: "leaves at nine o'clock.",
-        dica: 'Tradução: "O avião parte às nove horas."',
-        opcoes: ["plane", "avión", "street"],
-        correta: "plane",
-        explicacao: 'Em inglês, "plane" (ou airplane) significa avião.',
-      },
-      {
-        pais: "México",
-        bandeira: "🇲🇽",
-        idioma: "espanhol",
-        antes: "Ella",
-        depois: "recuerdos para su familia.",
-        dica: 'Tradução: "Ela traz lembrancinhas para a família dela."',
-        opcoes: ["trae", "brings", "lleva"],
-        correta: "trae",
-        explicacao: 'Em espanhol, "trae" vem do verbo "traer" (trazer).',
-      },
-      {
-        pais: "Canadá",
-        bandeira: "🇨🇦",
-        idioma: "ingles",
-        antes: "I always",
-        depois: "my backpack before flying.",
-        dica: 'Tradução: "Eu sempre arrumo minha mochila antes de voar."',
-        opcoes: ["pack", "empaco", "open"],
-        correta: "pack",
-        explicacao: 'Em inglês, "pack" significa arrumar as malas ou a mochila.',
-      },
-      {
-        pais: "Chile",
-        bandeira: "🇨🇱",
-        idioma: "espanhol",
-        antes: "Ustedes",
-        depois: "muy temprano al aeropuerto.",
-        dica: 'Tradução: "Vocês chegam muito cedo ao aeroporto."',
-        opcoes: ["llegan", "arrive", "salen"],
-        correta: "llegan",
-        explicacao: 'Em espanhol, "llegan" vem do verbo "llegar" (chegar).',
+        antes: "El café colombiano tiene un sabor tan",
+        depois: "que conquista a todos.",
+        dica: 'Tradução: "O café colombiano tem um sabor tão requintado/delicioso que conquista a todos."',
+        correta: "exquisito",
+        opcoesSolo: ["exquisito", "extraño", "raro", "amargo", "crudo"],
+        opcoesMisto: ["exquisito", "extraño", "delicioso", "exquisite", "strange", "weird"],
+        explicacao: 'Em espanhol, "exquisito" significa delicioso/requintado (e não esquisito como em português!).',
       },
       {
         pais: "Austrália",
         bandeira: "🇦🇺",
         idioma: "ingles",
-        antes: "He",
-        depois: "postcards to his friends.",
-        dica: 'Tradução: "Ele envia cartões-postais para os amigos dele."',
-        opcoes: ["sends", "envía", "buys"],
-        correta: "sends",
-        explicacao: 'Em inglês, "sends" vem do verbo "send" (enviar).',
-      },
-      {
-        pais: "Peru",
-        bandeira: "🇵🇪",
-        idioma: "espanhol",
-        antes: "Quiero",
-        depois: "el museo nacional.",
-        dica: 'Tradução: "Eu quero conhecer o museu nacional."',
-        opcoes: ["conocer", "meet", "cerrar"],
-        correta: "conocer",
-        explicacao: 'Em espanhol, "conocer" significa conhecer um lugar ou pessoa.',
-      },
-      {
-        pais: "Irlanda",
-        bandeira: "🇮🇪",
-        idioma: "ingles",
-        antes: "Can you",
-        depois: "the window, please?",
-        dica: 'Tradução: "Você pode abrir a janela, por favor?"',
-        opcoes: ["open", "abrir", "close"],
-        correta: "open",
-        explicacao: 'Em inglês, "open" significa abrir.',
-      },
-      {
-        pais: "Colômbia",
-        bandeira: "🇨🇴",
-        idioma: "espanhol",
-        antes: "El",
-        depois: "está en el segundo piso.",
-        dica: 'Tradução: "O quarto fica no segundo andar."',
-        opcoes: ["cuarto", "room", "baño"],
-        correta: "cuarto",
-        explicacao: 'Em espanhol, "cuarto" (ou habitación) significa quarto.',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "We are",
-        depois: "for the taxi outside.",
-        dica: 'Tradução: "Nós estamos esperando o táxi lá fora."',
-        opcoes: ["waiting", "esperando", "running"],
-        correta: "waiting",
-        explicacao: 'Em inglês, "waiting" significa esperando.',
-      },
-      {
-        pais: "Argentina",
-        bandeira: "🇦🇷",
-        idioma: "espanhol",
-        antes: "Siempre",
-        depois: "mi cámara en la mochila.",
-        dica: 'Tradução: "Eu sempre guardo minha câmera na mochila."',
-        opcoes: ["guardo", "keep", "pierdo"],
-        correta: "guardo",
-        explicacao: 'Em espanhol, "guardo" vem do verbo "guardar".',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "The bridge",
-        depois: "the river in the city.",
-        dica: 'Tradução: "A ponte atravessa o rio na cidade."',
-        opcoes: ["crosses", "cruza", "stops"],
-        correta: "crosses",
-        explicacao: 'Em inglês, "crosses" vem do verbo "cross" (atravessar).',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "Necesitamos",
-        depois: "las entradas antes.",
-        dica: 'Tradução: "Nós precisamos reservar os ingressos antes."',
-        opcoes: ["reservar", "book", "pagar"],
-        correta: "reservar",
-        explicacao: 'Em espanhol, "reservar" significa fazer uma reserva.',
-      },
-      {
-        pais: "Canadá",
-        bandeira: "🇨🇦",
-        idioma: "ingles",
-        antes: "She",
-        depois: "two languages very well.",
-        dica: 'Tradução: "Ela fala dois idiomas muito bem."',
-        opcoes: ["speaks", "habla", "writes"],
-        correta: "speaks",
-        explicacao: 'Em inglês, "speaks" significa fala (verbo speak para she).',
-      },
-    ],
-
-    dificil: [
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "Yesterday we",
-        depois: "an old castle in England.",
-        dica: 'Tradução: "Ontem nós visitamos um castelo antigo na Inglaterra."',
-        opcoes: ["visited", "visitamos", "visit"],
-        correta: "visited",
-        explicacao: 'A palavra "Yesterday" (ontem) indica passado, por isso usamos "visited".',
-      },
-      {
-        pais: "México",
-        bandeira: "🇲🇽",
-        idioma: "espanhol",
-        antes: "Ayer nosotros",
-        depois: "las pirámides antiguas.",
-        dica: 'Tradução: "Ontem nós conhecemos as pirâmides antigas."',
-        opcoes: ["conocimos", "knew", "conocemos"],
-        correta: "conocimos",
-        explicacao: '"Ayer" (ontem) pede o verbo no passado: "conocimos" (conhecemos).',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "The flight was",
-        depois: "because of the rain.",
-        dica: 'Tradução: "O voo foi atrasado por causa da chuva."',
-        opcoes: ["delayed", "retrasado", "fast"],
-        correta: "delayed",
-        explicacao: 'Nos aeroportos em inglês, "delayed" significa atrasado.',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "Necesito cambiar",
-        depois: "en el banco.",
-        dica: 'Tradução: "Preciso trocar dinheiro no banco."',
-        opcoes: ["dinero", "money", "maleta"],
-        correta: "dinero",
-        explicacao: 'Em espanhol, "dinero" significa dinheiro.',
-      },
-      {
-        pais: "Canadá",
-        bandeira: "🇨🇦",
-        idioma: "ingles",
-        antes: "Passengers must show their",
-        depois: "pass.",
-        dica: 'Tradução: "Os passageiros devem mostrar seu cartão de embarque."',
-        opcoes: ["boarding", "embarque", "driving"],
-        correta: "boarding",
-        explicacao: '"Boarding pass" é o termo em inglês para cartão de embarque.',
-      },
-      {
-        pais: "Argentina",
-        bandeira: "🇦🇷",
-        idioma: "espanhol",
-        antes: "Mañana",
-        depois: "en barco por el río.",
-        dica: 'Tradução: "Amanhã viajaremos de barco pelo rio."',
-        opcoes: ["viajaremos", "travel", "viajamos"],
-        correta: "viajaremos",
-        explicacao: '"Mañana" (amanhã) indica futuro: "viajaremos" em espanhol.',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "Could you",
-        depois: "me the way to the subway?",
-        dica: 'Tradução: "Você poderia me dizer o caminho para o metrô?"',
-        opcoes: ["tell", "decir", "speak"],
-        correta: "tell",
-        explicacao: 'Em inglês, usamos "tell me" para pedir que alguém nos diga uma informação.',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "El",
-        depois: "nos explicó la historia del museo.",
-        dica: 'Tradução: "O guia nos explicou a história do museu."',
-        opcoes: ["guía", "guide", "piloto"],
-        correta: "guía",
-        explicacao: 'Em espanhol, "el guía" (com acento no í) é o guia turístico.',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "She",
-        depois: "her luggage at the airport.",
-        dica: 'Tradução: "Ela perdeu a bagagem dela no aeroporto."',
-        opcoes: ["lost", "perdió", "found"],
-        correta: "lost",
-        explicacao: '"Lost" é o passado do verbo "lose" (perder) em inglês.',
-      },
-      {
-        pais: "México",
-        bandeira: "🇲🇽",
-        idioma: "espanhol",
-        antes: "Disfrutamos mucho",
-        depois: "por otros países.",
-        dica: 'Tradução: "Nós aproveitamos muito viajar por outros países."',
-        opcoes: ["viajar", "traveling", "caminar"],
-        correta: "viajar",
-        explicacao: 'Em espanhol, o verbo no infinitivo "viajar" completa a frase perfeitamente.',
-      },
-      {
-        pais: "Chile",
-        bandeira: "🇨🇱",
-        idioma: "espanhol",
-        antes: "El vuelo",
-        depois: "sin problemas a Santiago.",
-        dica: 'Tradução: "O voo aterrissou sem problemas em Santiago."',
-        opcoes: ["aterrizó", "landed", "despegó"],
-        correta: "aterrizó",
-        explicacao: 'Em espanhol, "aterrizó" é o passado de "aterrizar" (pousar/aterrissar).',
-      },
-      {
-        pais: "Austrália",
-        bandeira: "🇦🇺",
-        idioma: "ingles",
-        antes: "We",
-        depois: "our tickets online last week.",
-        dica: 'Tradução: "Nós compramos nossas passagens online semana passada."',
-        opcoes: ["bought", "compramos", "buy"],
-        correta: "bought",
-        explicacao: '"Bought" é o passado do verbo "buy" (comprar) em inglês.',
-      },
-      {
-        pais: "Peru",
-        bandeira: "🇵🇪",
-        idioma: "espanhol",
-        antes: "Subimos la montaña",
-        depois: "el amanecer.",
-        dica: 'Tradução: "Subimos a montanha para ver o amanhecer."',
-        opcoes: ["para ver", "to see", "sin ver"],
-        correta: "para ver",
-        explicacao: 'Em espanhol, "para ver" indica a finalidade de subir a montanha.',
-      },
-      {
-        pais: "Irlanda",
-        bandeira: "🇮🇪",
-        idioma: "ingles",
-        antes: "They have already",
-        depois: "at the hotel.",
-        dica: 'Tradução: "Eles já fizeram o check-in no hotel."',
-        opcoes: ["checked in", "registrado", "arrived"],
-        correta: "checked in",
-        explicacao: '"Checked in" é a expressão usada em hotéis e aeroportos em inglês.',
-      },
-      {
-        pais: "Colômbia",
-        bandeira: "🇨🇴",
-        idioma: "espanhol",
-        antes: "El equipaje de mano",
-        depois: "debajo del asiento.",
-        dica: 'Tradução: "A bagagem de mão cabe embaixo do assento."',
-        opcoes: ["cabe", "fits", "pesa"],
-        correta: "cabe",
-        explicacao: 'Em espanhol, "cabe" vem do verbo "caber".',
-      },
-      {
-        pais: "Canadá",
-        bandeira: "🇨🇦",
-        idioma: "ingles",
-        antes: "Remember to",
-        depois: "your seatbelt during takeoff.",
-        dica: 'Tradução: "Lembre-se de apertar o cinto de segurança na decolagem."',
-        opcoes: ["fasten", "abrochar", "open"],
-        correta: "fasten",
-        explicacao: '"Fasten your seatbelt" é o aviso padrão dos aviões em inglês.',
-      },
-      {
-        pais: "Argentina",
-        bandeira: "🇦🇷",
-        idioma: "espanhol",
-        antes: "Probamos platos que nunca habíamos",
-        depois: "antes.",
-        dica: 'Tradução: "Provamos pratos que nunca tínhamos comido antes."',
-        opcoes: ["comido", "eaten", "bebido"],
-        correta: "comido",
-        explicacao: 'Em espanhol, "habíamos comido" é o particípio do verbo comer.',
-      },
-      {
-        pais: "Inglaterra",
-        bandeira: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-        idioma: "ingles",
-        antes: "The",
-        depois: "announced the gate number.",
-        dica: 'Tradução: "A tripulação anunciou o número do portão."',
-        opcoes: ["crew", "tripulación", "driver"],
-        correta: "crew",
-        explicacao: 'Em inglês, "crew" significa tripulação de voo ou navio.',
-      },
-      {
-        pais: "Espanha",
-        bandeira: "🇪🇸",
-        idioma: "espanhol",
-        antes: "Aunque llovía, seguimos",
-        depois: "la ciudad.",
-        dica: 'Tradução: "Embora chovesse, continuamos explorando a cidade."',
-        opcoes: ["explorando", "exploring", "durmiendo"],
-        correta: "explorando",
-        explicacao: 'Em espanhol, o gerúndio "explorando" completa a ação contínua.',
-      },
-      {
-        pais: "Estados Unidos",
-        bandeira: "🇺🇸",
-        idioma: "ingles",
-        antes: "It was an",
-        depois: "journey across the country.",
-        dica: 'Tradução: "Foi uma jornada inesquecível pelo país."',
-        opcoes: ["unforgettable", "inolvidable", "easy"],
-        correta: "unforgettable",
-        explicacao: 'Em inglês, "unforgettable" significa inesquecível.',
+        antes: "Tourists are strictly advised to",
+        depois: "the safety flags at Bondi Beach.",
+        dica: 'Tradução: "Os turistas são estritamente aconselhados a cumprir/respeitar as bandeiras de segurança em Bondi Beach."',
+        correta: "abide by",
+        opcoesSolo: ["abide by", "abide in", "rely on", "give up", "look after"],
+        opcoesMisto: ["abide by", "rely on", "look after", "cumplir con", "confiar en", "cuidar de"],
+        explicacao: 'A expressão formal "abide by" significa obedecer ou seguir regras e avisos.',
       },
     ],
   };
 
   // Estado atual da partida
   var estado = {
-    modoIdioma: "misto", // "misto", "ingles" ou "espanhol"
+    modoIdioma: "misto",
     nivel: "facil",
     perguntasDaPartida: [],
     rodadaAtual: 0,
@@ -697,6 +135,7 @@
     rodadaRespondida: false,
     inicioEmMs: null,
     finalizado: false,
+    toastTimer: null,
   };
 
   // Elementos da tela
@@ -707,8 +146,11 @@
     totalRounds: document.getElementById("total-rounds"),
     scoreDisplay: document.getElementById("score-display"),
     butterflies: document.getElementById("butterflies"),
+    destinationCard: document.getElementById("destination-card"),
     countryFlag: document.getElementById("country-flag"),
+    countryLandmark: document.getElementById("country-landmark"),
     countryName: document.getElementById("country-name"),
+    countryScenery: document.getElementById("country-scenery"),
     levelBadge: document.getElementById("level-badge"),
     stepHint: document.getElementById("step-hint"),
     sentenceText: document.getElementById("sentence-text"),
@@ -719,6 +161,8 @@
     feedbackReason: document.getElementById("feedback-reason"),
     nextRound: document.getElementById("next-round"),
     restart: document.getElementById("restart"),
+    lifeToast: document.getElementById("life-toast"),
+    lifeToastText: document.getElementById("life-toast-text"),
     result: document.getElementById("result"),
     resultIcon: document.getElementById("result-icon"),
     resultTitle: document.getElementById("result-title"),
@@ -726,14 +170,24 @@
     playAgain: document.getElementById("play-again"),
   };
 
-  // 1. Contrato com o portal: avisa que o jogo carregou
   window.parent.postMessage({ type: "vrgame:ready" }, "*");
+
+  // Embaralha qualquer lista (perguntas ou alternativas) para nunca repetir a mesma ordem
+  function embaralhar(lista) {
+    var copia = lista.slice();
+    for (var i = copia.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = copia[i];
+      copia[i] = copia[j];
+      copia[j] = temp;
+    }
+    return copia;
+  }
 
   function formatarTempo(ms) {
     return (ms / 1000).toFixed(1).replace(".", ",") + "s";
   }
 
-  // Atualiza as borboletas (vidas) na tela
   function atualizarVidas() {
     var texto = "";
     for (var i = 0; i < CONFIG.vidasIniciais; i++) {
@@ -742,13 +196,33 @@
     els.butterflies.textContent = texto;
   }
 
+  // Mostra o aviso temporário flutuante quando uma borboleta vai embora
+  function mostrarAvisoBorboleta() {
+    if (!els.lifeToast || !els.lifeToastText) return;
+    if (estado.toastTimer) {
+      window.clearTimeout(estado.toastTimer);
+    }
+
+    var idx = Math.floor(Math.random() * MENSAGENS_BORBOLETA.length);
+    var vidasRestantes =
+      estado.vidas > 0
+        ? " (Restam " + estado.vidas + (estado.vidas === 1 ? " borboleta)" : " borboletas)")
+        : " (Suas borboletas acabaram!)";
+
+    els.lifeToastText.textContent = MENSAGENS_BORBOLETA[idx] + vidasRestantes;
+    els.lifeToast.hidden = false;
+
+    estado.toastTimer = window.setTimeout(function () {
+      els.lifeToast.hidden = true;
+    }, 3400);
+  }
+
   function nomeDoNivel(nivel) {
     if (nivel === "medio") return "Médio";
     if (nivel === "dificil") return "Difícil";
     return "Fácil";
   }
 
-  // Seleciona o modo de idioma na tela inicial
   function escolherModoIdioma(modo) {
     estado.modoIdioma = modo;
     document.querySelectorAll(".btn-choice").forEach(function (btn) {
@@ -756,7 +230,6 @@
     });
   }
 
-  // Inicia a viagem no nível e idioma escolhidos
   function iniciarJogo(nivel) {
     estado.nivel = nivel;
     estado.rodadaAtual = 0;
@@ -780,7 +253,8 @@
       filtradas = bancoNivel.slice();
     }
 
-    estado.perguntasDaPartida = filtradas.slice(0, CONFIG.totalRodadas);
+    // Embaralha as perguntas a cada partida
+    estado.perguntasDaPartida = embaralhar(filtradas).slice(0, CONFIG.totalRodadas);
 
     els.totalRounds.textContent = String(estado.perguntasDaPartida.length);
     els.scoreDisplay.textContent = "0";
@@ -795,9 +269,14 @@
     reportHeight();
   }
 
-  // Carrega a pergunta e o país da rodada atual
   function carregarRodada() {
     var questao = estado.perguntasDaPartida[estado.rodadaAtual];
+    var cenario = CENARIOS[questao.pais] || {
+      classe: "scenery-mexico",
+      icone: "🗺️",
+      evento: "Cultura Local",
+      desc: "Pontos turísticos e tradições",
+    };
 
     estado.idiomaSelecionado = null;
     estado.palavraSelecionada = null;
@@ -805,11 +284,17 @@
 
     els.roundDisplay.textContent = String(estado.rodadaAtual + 1);
     els.countryFlag.textContent = questao.bandeira;
-    els.countryName.textContent = questao.pais;
+    if (els.countryLandmark) els.countryLandmark.textContent = cenario.icone;
+    els.countryName.textContent = questao.pais + " • " + cenario.evento;
+    if (els.countryScenery) els.countryScenery.textContent = cenario.desc;
+
+    if (els.destinationCard) {
+      els.destinationCard.className = "destination-card " + cenario.classe;
+    }
+
     els.stepHint.textContent = "Passo 1: Escolha o idioma falado neste destino.";
     els.sentenceClue.textContent = questao.dica;
 
-    // Monta a frase com o espaço vazio (dropzone)
     els.sentenceText.innerHTML =
       questao.antes +
       ' <span id="blank-slot" class="blank-slot" tabindex="0" aria-label="Espaço vazio da frase">______</span> ' +
@@ -817,16 +302,19 @@
 
     configurarEspacoVazio();
 
-    // Limpa seleção dos botões de idioma
     var botoesIdioma = document.querySelectorAll(".btn-lang");
     botoesIdioma.forEach(function (btn) {
       btn.classList.remove("selected");
       btn.disabled = false;
     });
 
-    // Cria os botões das palavras (funcionam por toque/clique e por arrastar)
+    // Escolhe 5 opções no modo solo ou 6 opções (3 inglês + 3 espanhol) no modo misto, sempre embaralhadas
+    var listaOpcoes =
+      estado.modoIdioma === "misto" ? questao.opcoesMisto : questao.opcoesSolo;
+    var opcoesEmbaralhadas = embaralhar(listaOpcoes);
+
     els.wordOptions.innerHTML = "";
-    questao.opcoes.forEach(function (palavra) {
+    opcoesEmbaralhadas.forEach(function (palavra) {
       var chip = document.createElement("button");
       chip.type = "button";
       chip.className = "word-chip";
@@ -854,7 +342,6 @@
     reportHeight();
   }
 
-  // Permite soltar a palavra arrastada dentro do espaço vazio da frase
   function configurarEspacoVazio() {
     var slot = document.getElementById("blank-slot");
     if (!slot) return;
@@ -880,7 +367,6 @@
     });
   }
 
-  // Quando o jogador escolhe Inglês ou Espanhol
   function selecionarIdioma(idioma) {
     if (estado.rodadaRespondida) return;
     estado.idiomaSelecionado = idioma;
@@ -897,7 +383,6 @@
     }
   }
 
-  // Quando o jogador escolhe ou solta uma palavra na frase
   function selecionarPalavra(palavra) {
     if (estado.rodadaRespondida) return;
     estado.palavraSelecionada = palavra;
@@ -920,7 +405,6 @@
     }
   }
 
-  // Confere se o idioma e a palavra estão certos
   function verificarResposta() {
     estado.rodadaRespondida = true;
     var questao = estado.perguntasDaPartida[estado.rodadaAtual];
@@ -944,6 +428,7 @@
     } else {
       estado.vidas -= 1;
       atualizarVidas();
+      mostrarAvisoBorboleta();
       els.feedbackBox.classList.add("is-wrong");
 
       var motivoErro = "";
@@ -968,7 +453,7 @@
           '". ';
       }
 
-      els.feedbackTitle.textContent = "❌ Ops! Você perdeu uma borboleta.";
+      els.feedbackTitle.textContent = "🦋 Uma borboleta foi-se a voar... menos uma vida!";
       els.feedbackReason.textContent = motivoErro + questao.explicacao;
     }
 
@@ -984,7 +469,6 @@
     reportHeight();
   }
 
-  // Avança para a próxima rodada ou encerra a partida
   function avancarRodada() {
     if (estado.vidas <= 0) {
       finalizarJogo(false);
@@ -1000,7 +484,6 @@
     carregarRodada();
   }
 
-  // Finaliza o jogo e envia a pontuação para o portal
   function finalizarJogo(completou) {
     estado.finalizado = true;
     var tempoEmMs = estado.inicioEmMs ? Date.now() - estado.inicioEmMs : 0;
@@ -1030,7 +513,6 @@
         " pontos antes de perder as 3 vidas. Que tal tentar de novo?";
     }
 
-    // 2. Contrato com o portal: envia o resultado final
     window.parent.postMessage(
       {
         type: "vrgame:finish",
@@ -1049,12 +531,13 @@
     reportHeight();
   }
 
-  // Volta para a tela inicial
   function voltarAoInicio() {
     estado.finalizado = false;
     estado.rodadaAtual = 0;
     estado.pontos = 0;
     estado.vidas = CONFIG.vidasIniciais;
+
+    if (els.lifeToast) els.lifeToast.hidden = true;
 
     els.roundDisplay.textContent = "0";
     els.scoreDisplay.textContent = "0";
@@ -1066,7 +549,6 @@
     reportHeight();
   }
 
-  // 3. Tema claro e escuro enviado pelo portal ou pelo navegador
   function applyTheme(theme) {
     if (theme === "dark" || theme === "light") {
       document.documentElement.dataset.theme = theme;
@@ -1078,14 +560,14 @@
       var fromQuery = new URLSearchParams(window.location.search).get("theme");
       if (fromQuery === "dark" || fromQuery === "light") return fromQuery;
     } catch (error) {
-      // ignora se indisponível
+      // ignora
     }
 
     try {
       var saved = window.localStorage.getItem("theme");
       if (saved === "dark" || saved === "light") return saved;
     } catch (error) {
-      // ignora se bloqueado
+      // ignora
     }
 
     return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -1093,7 +575,6 @@
       : "light";
   }
 
-  // 4. Avisa o portal quando a altura da página muda
   var lastHeight = 0;
   function reportHeight() {
     var height = Math.ceil(document.body.getBoundingClientRect().height);
@@ -1117,7 +598,6 @@
     }
   });
 
-  // Eventos dos botões
   document.querySelectorAll(".btn-choice").forEach(function (btn) {
     btn.addEventListener("click", function () {
       escolherModoIdioma(btn.dataset.mode);
