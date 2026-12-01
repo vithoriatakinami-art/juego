@@ -75,12 +75,16 @@
 
         <!-- Área principal do desafio -->
         <section id="game-screen" class="panel game-panel" hidden>
-          <!-- Cartão do país atual -->
-          <div class="destination-card">
-            <span id="country-flag" class="country-flag" aria-hidden="true">🇲🇽</span>
+          <!-- Cartão do cenário e país atual -->
+          <div id="destination-card" class="destination-card">
+            <div class="destination-emblem">
+              <span id="country-flag" class="country-flag" aria-hidden="true">🇲🇽</span>
+              <span id="country-landmark" class="country-landmark" aria-hidden="true">🏛️</span>
+            </div>
             <div class="destination-info">
               <span class="stamp-label">Destino atual</span>
               <strong id="country-name" class="country-name">México</strong>
+              <span id="country-scenery" class="country-scenery">Pirâmides e praças coloridas</span>
             </div>
             <span id="level-badge" class="level-badge">Fácil</span>
           </div>
@@ -121,6 +125,12 @@
       <footer class="bottom">
         <p>Conexões de Mundo — Prática de Inglês e Espanhol</p>
       </footer>
+    </div>
+
+    <!-- Aviso temporário flutuante quando perde uma borboleta -->
+    <div id="life-toast" class="life-toast" role="status" aria-live="assertive" hidden>
+      <span class="toast-butterfly" aria-hidden="true">🦋</span>
+      <span id="life-toast-text">Uma borboleta foi-se a voar... menos uma vida!</span>
     </div>
 
     <!-- Janela final com o resultado da viagem -->

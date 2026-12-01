@@ -1,6 +1,6 @@
-/* Paleta com Rosa, Lilás e Azul-Marinho */
+/* Paleta com Rosa, Lilás e Azul-Marinho + Cenários Temáticos */
 :root {
-  --bg: #f5effa;
+  --bg: #f3eafb;
   --panel: #ffffff;
   --panel-2: #fdf2f8;
   --navy: #0f172a;
@@ -15,11 +15,11 @@
   --correct-bg: #dcfce7;
   --wrong: #be123c;
   --wrong-bg: #ffe4e6;
-  --shadow: 0 12px 30px rgb(30 27 75 / 0.1);
+  --shadow: 0 14px 34px rgb(30 27 75 / 0.12);
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
+  --bg: #080d1a;
   --panel: #131c31;
   --panel-2: #1e1b38;
   --navy: #090e1a;
@@ -34,7 +34,7 @@
   --correct-bg: rgb(34 197 94 / 0.18);
   --wrong: #fda4af;
   --wrong-bg: rgb(244 63 94 / 0.2);
-  --shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  --shadow: 0 14px 36px rgb(0 0 0 / 0.5);
 }
 
 * {
@@ -44,10 +44,17 @@
 html,
 body {
   margin: 0;
+  min-height: 100%;
 }
 
+/* Fundo de cenário com céu suave de viagem e pontos de mapa */
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgb(244 114 182 / 0.18) 0%, transparent 34%),
+    radial-gradient(circle at 88% 82%, rgb(147 51 234 / 0.18) 0%, transparent 38%),
+    radial-gradient(rgb(147 51 234 / 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
   color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -59,15 +66,19 @@ body {
   padding: clamp(14px, 3vw, 24px);
 }
 
+/* Cabeçalho azul-marinho com brilho lilás e rosa */
 .top {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #4c1d95 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #581c87 100%);
+  border: 2px solid rgb(244 114 182 / 0.45);
   color: #ffffff;
   box-shadow: var(--shadow);
 }
@@ -96,7 +107,6 @@ h1 {
   font-weight: 600;
 }
 
-/* Todos os botões têm no mínimo 44px de altura para facilitar o toque */
 .btn {
   min-height: 44px;
   min-width: 44px;
@@ -175,7 +185,7 @@ h1 {
 
 .panel {
   border: 2px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--panel);
   box-shadow: var(--shadow);
   padding: clamp(16px, 3.5vw, 26px);
@@ -275,21 +285,63 @@ h1 {
   color: var(--muted);
 }
 
-/* Cartão do destino (país) */
+/* Cartão de cenário ilustrado do destino (país) */
 .destination-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: #0f172a;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a 0%, #3b0764 60%, #831843 100%);
   color: #ffffff;
-  border: 2px solid var(--lilac);
+  border: 2px solid #f472b6;
   margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 0.22);
+}
+
+.destination-card.scenery-mexico {
+  background: linear-gradient(135deg, #0f172a 0%, #581c87 55%, #be185d 100%);
+}
+
+.destination-card.scenery-inglaterra {
+  background: linear-gradient(135deg, #090e1a 0%, #1e1b4b 55%, #701a75 100%);
+}
+
+.destination-card.scenery-espanha {
+  background: linear-gradient(135deg, #0f172a 0%, #4c1d95 55%, #db2777 100%);
+}
+
+.destination-card.scenery-eua {
+  background: linear-gradient(135deg, #090e1a 0%, #1e3a8a 55%, #9d174d 100%);
+}
+
+.destination-card.scenery-argentina {
+  background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #a21caf 100%);
+}
+
+.destination-card.scenery-canada {
+  background: linear-gradient(135deg, #0f172a 0%, #4a044e 55%, #e11d48 100%);
+}
+
+.destination-emblem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(249 168 212 / 0.35);
 }
 
 .country-flag {
-  font-size: 34px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.country-landmark {
+  font-size: 26px;
   line-height: 1;
 }
 
@@ -300,17 +352,24 @@ h1 {
 }
 
 .stamp-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: #f9a8d4;
 }
 
 .country-name {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 19px;
+  font-weight: 900;
   color: #ffffff;
+}
+
+.country-scenery {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f3e8ff;
+  margin-top: 2px;
 }
 
 .level-badge {
@@ -318,7 +377,8 @@ h1 {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--brand), var(--lilac));
+  background: linear-gradient(135deg, #ec4899, #9333ea);
+  border: 1px solid #fbcfe8;
   color: #ffffff;
 }
 
@@ -466,6 +526,48 @@ h1 {
   margin: 6px 0 0;
   font-size: 14px;
   line-height: 1.45;
+}
+
+/* Aviso temporário flutuante quando perde uma borboleta */
+.life-toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(440px, calc(100% - 28px));
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a 0%, #4c1d95 55%, #be185d 100%);
+  border: 2px solid #f9a8d4;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 18px 40px rgb(15 23 42 / 0.45);
+  animation: toastSlide 0.25s ease;
+}
+
+.life-toast[hidden] {
+  display: none;
+}
+
+.toast-butterfly {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 .bottom {
